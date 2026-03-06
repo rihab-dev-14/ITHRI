@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-orbitron: "Orbitron", sans-serif;
+  
+  --color-primary: #7B5CFF;
+  --color-accent: #A78BFA;
+  --color-space-dark: #0B0716;
+  --color-space-mid: #140B2E;
+  --color-space-light: #1C1145;
+  --color-text-soft: #E5E7EB;
+}
+
+@layer base {
+  body {
+    @apply bg-space-dark text-text-soft font-sans selection:bg-primary/30;
+    background: radial-gradient(circle at 50% 50%, var(--color-space-mid) 0%, var(--color-space-dark) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: rgba(123, 92, 255, 0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(167, 139, 250, 0.1);
+  }
+  
+  .glass-card {
+    background-color: rgba(20, 11, 46, 0.4);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(167, 139, 250, 0.1);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(123, 92, 255, 0.5);
+    background-color: rgba(123, 92, 255, 0.1);
+    box-shadow: 0 0 30px rgba(123, 92, 255, 0.15);
+  }
+
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+    box-shadow: 0 0 20px rgba(123, 92, 255, 0.4);
+  }
+
+  .btn-primary:hover {
+    background-color: #8B70FF;
+    box-shadow: 0 0 30px rgba(123, 92, 255, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  .btn-secondary {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    color: white;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  .btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(167, 139, 250, 0.4);
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-space-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1C1145;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7B5CFF;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: twinkle var(--duration) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.nebula {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.2;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-move 8s ease infinite;
+}
+
+@keyframes gradient-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.moon-glow {
+  box-shadow: 0 0 60px rgba(167, 139, 250, 0.2);
+}
+
+.mission-marker {
+  @apply absolute w-4 h-4 bg-primary rounded-full cursor-pointer;
+  box-shadow: 0 0 15px var(--color-primary);
+}
+
+.mission-marker::after {
+  content: '';
+  @apply absolute inset-0 rounded-full animate-ping bg-primary opacity-75;
+}
